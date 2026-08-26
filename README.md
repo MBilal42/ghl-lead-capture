@@ -4,6 +4,18 @@ A lightweight PHP + MySQL lead-capture backend that syncs submissions straight i
 
 This is a genericized, from-scratch rebuild of an architecture pattern I've deployed in production for several lead-gen clients (insurance, real estate, financial services) — stripped of any client-specific business logic, credentials, or data.
 
+## Screenshots
+
+| Lead form | Admin dashboard |
+|---|---|
+| ![Demo lead capture form](docs/screenshots/demo-form.png) | ![Admin dashboard with leads and source filters](docs/screenshots/admin-dashboard.png) |
+
+| Submitted state | Admin login |
+|---|---|
+| ![Form after successful submission](docs/screenshots/demo-form-submitted.png) | ![Admin login screen](docs/screenshots/admin-login.png) |
+
+*Dashboard shown with sample data for illustration — no real client data is included in this repo.*
+
 ## Why it's built this way
 
 - **The local database write always happens before the GHL push.** If GoHighLevel's API is slow, rate-limited, or down, the lead is never lost — it's saved first, and `ghl_synced` just stays `0` until a retry job picks it up.
